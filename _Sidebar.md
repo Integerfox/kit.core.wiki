@@ -1,2 +1,3 @@
-[Home](https://github.com/johnttaylor/epc/wiki/Home)
-  * [Coding Standards](https://github.com/integerfox/kit/wiki/Coding_Standards)
+[Home](https://github.com/integerfox/kit/wiki/Home)
+  * [Software Development Plan (SDP)[(https://github.com/integerfox/kit/wiki/Softare-Development-Plan)
+  * [Coding Standards](https://github.com/integerfox/kit/wiki/Coding-Standards)
