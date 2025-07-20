@@ -1,2 +1,2 @@
 [Home](https://github.com/johnttaylor/epc/wiki/Home)
-  * [GM6000](https://github.com/johnttaylor/epc/wiki/GM6000)
+  * [Coding Standards](https://github.com/integerfox/kit/wiki/Coding_Standards)
