@@ -1,2 +1,3 @@
 [Home](https://github.com/integerfox/kit/wiki/Home)
-  * [GM6000](https://github.com/johnttaylor/epc/wiki/GM6000)
+  * [Software Development Plan (SDP)[(https://github.com/integerfox/kit/wiki/Softare-Development-Plan)
+  * [Coding Standards](https://github.com/integerfox/kit/wiki/Coding-Standards)
