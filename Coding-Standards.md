@@ -214,3 +214,73 @@ public:
 The quantity and quality of the comments in a CPP file is left to the individual developers to decide. Comments in the `.c`|`.cpp` files should be limited to implementation detail, not the semantics and usage of the functions, methods, classes, etc. (as these are commented in header files).
 
 Add comments whenever you feel that the code is complex, non-standard, or clever. Remember if you want the luxury of having other people maintaining your code, they must be able to understand it.
+
+## File Organization
+### REQ-17: Organize by namespace 
+Organize your files by component dependencies, not by project. That is, do not create your directory structure to reflect a top-down project decomposition. Rather, organize your code by namespaces where nested namespaces are reflected as subdirectories in their parent namespace directory. By having the dependencies reflected in the directory structure, it is a quick and visual sanity check to avoid undesired and cyclical dependencies.
+ 
+File names (`.h`|`.c`|`.cpp` files) do not have to be globally unique. The file names only need to be unique within a given directory and namespace. Directories and namespaces are your friends when it comes to naming because they provide a simple mechanism for avoiding future naming collisions.
+
+The C programming language standard does support namespaces. However, the concept of namespace can still be implemented with C by applying the following convention: 
+- For all functions, types, enums, variable names, preprocessor symbols, etc. that appear in header files, prefix the namespace to the symbol name. For example, for a hypothetical function `hello_world()` in the `Foo::Bar namespace`, the function name would be: `Foo_Bar_hello_world()`. The `hello_world()` function definition would be in a header file in the directory `Foo/Bar/`. The prefixing rule does not apply to symbols that are exclusive to a `.c` file (e.g., static functions and variables).
+
+### REQ-18: README.txt
+Each namespace directory shall contain a `README.txt` file that describes the purpose or content of the namespace. The file should provide descriptions, comments, usage semantics, etc. that span multiple files and classes in the namespace.
+
+The file is required to include a Doxygen-readable comment that describes the namespace. For example, 
+```
+/** @namespace Cpl::System
+
+The System namespace contains platform independent foundation abstractions and classes related to program execution. The interfaces and abstractions are designed to support multi-threaded application. 
+
+*/ 
+```
+### REQ-19: Non-namespace Directories 
+Non-namespace directories can be created for organizational purposes. Non-namespace directories shall start with leading underscores (`_`). For example, given the directory path of `Cpl/Container/_0test`, the `_0test/` directory would be a non-namespace directory.
+
+### REQ-20: Namespace Directories
+Namespace directories names shall match—including case—the namespace they represent or contain.
+
+### REQ-21: Files
+The file names for `.h` and `.cpp` files that define a C++ class, shall match the contained class (including case). If multiple classes are contained in a single file, the recommendation is to name the file after the primary class in the file.
+
+### RCM-07: Single Module or Class in a Namespace
+Often you will have a case where the natural naming of module of class within a namespace is the same name as the namespace. For example, consider a scenario where the namespace is `Foo` and the logical class module would also be `Foo`. To avoid “stuttering” (e.g. `Foo::Foo`) in the naming, the recommendation would be that the module or class be named `api.h`|`.c` (for C) or `Api.h`|`.cpp` (for C++). In turn, the module or class name is also `api` and `Api` respectively.
+
+### REQ-22: Keep Header and Source Files Together 
+Place header files (`.h`) and their corresponding `.c`|`.cpp` files in the same directory. Do not create separate `source/` and `include/` directories. This rule does not apply to header files that declare an interface (e.g., a pure abstract class) where there are, or where there will be, multiple implementations of the interface.
+
+### REQ-23: Fully Qualified Header include Statements 
+Reference header files with a full path relative to the root of the source tree. This means that your `#include` for header files will contain the relative directory path for each header file. Here is an example of `#includes` with full paths:
+
+src
+└───Storm
+    ├───Component
+    │   ├───Equipment
+    │   │   ├───Stage
+    ├───Dm
+    │   └───_0test
+    ├───Thermostat
+    │   ├───Main
+    │   │   ├───_adafruit_grand_central_m4
+    │   │   └───_win32
+    │   ├───SimHouse
+    │   └───_file_logger
+    ├───TShell
+    ├───Type
+    └───Utils
+
+File: Storm/Component/AirFilterMonitor.h
+```
+#include "Storm/Component/Base.h"
+#include "Storm/Dm/MpSimpleAlarm.h"
+#include "Storm/Dm/MpVirtualOutputs.h"
+```
+
+File: Storm/Component/Equipment/Cooling.h
+```
+#include "Storm/Component/Control.h"
+#include "Storm/Component/Equipment/StageApi.h"
+```
+
+This rule only applies to #include statements in header files. #include statements in .c|.cpp files are not required to use directory paths for files in the same directory.
