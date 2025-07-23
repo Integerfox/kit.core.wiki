@@ -284,4 +284,20 @@ File: Storm/Component/Equipment/Cooling.h
 #include "Storm/Component/Equipment/StageApi.h"
 ```
 
-This rule only applies to #include statements in header files. #include statements in .c|.cpp files are not required to use directory paths for files in the same directory.
+This rule only applies to 1#include1 statements in header files. `#include` statements in `.c`|`.cpp` files are not required to use directory paths for files in the same directory.
+
+## Naming
+In general C++ names use camel and pascal case, while C names use snake and namespace case. Refer to the glossary for definitions of the case terminology.
+
+### REQ-24: C++ Namespaces, Classes, Methods, and Variables 
+- Namespace names are nouns, should be single words, and shall use Pascal Case.
+  - Namespace names should be singular, e.g. Use `Jcl::Container` instead of `Jcl::Containers`.
+- Class names are nouns and use Pascal Case.
+- Class methods shall contain a verb and use Camel Case.
+- Class data member names start with a leading `m_` followed by a Camel Case, e.g., `int m_myCount`;
+- Static class data member names start with a leading `g_` followed by Camel Case, e.g. `static int g_instanceCounts`;
+- Typedefs, enums, and structs use Pascal Case.
+  - structs shall have a trailing `_T' to differentiate them classes, e.g. `struct MyStruct_T {...};`
+  - enum shall be prefixed with a leading `e`, e.g. `enum eMyColors {...}`
+    - No special naming requirement for the enum elements
+- Do not abbreviate names or words; long names are preferred over cryptic abbreviations.
