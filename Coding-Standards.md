@@ -54,16 +54,19 @@ Take every possible measure to avoid type casting. Errors caused by casts are am
 ### REQ-04: No Compiler Warnings 
 Code that compiles with warnings will not be accepted for integration. While developing code, eliminate the warnings as soon as possible as the warnings tend to be the source of logic and run-time errors. Build scripts are required to enable the compiler options to treat warnings as errors. 
 
-### REQ-05: No `goto` Statements 
+### REQ-05: No Explicit Constants
+Do not write explicit constants into code, except to establish identifiers to represent them. The exception to the rule is there constants `0` and `1`. Always use the keywords `true` and `false` for Boolean values. For C code, this means you must include `<stdbool.h>`.
+
+### REQ-06: No `goto` Statements 
 The use of the `goto` statement is not allowed. 
 
-### REQ-06: Use `nullptr` 
+### REQ-07: Use `nullptr` 
 C++ code must use the `nullptr` keyword instead of zero or the `NULL` macro when assigning a null value to a pointer. 
 
-### REQ-07: Conditionally Compiled Code is Not Allowed Within a Function Body
+### REQ-08: Conditionally Compiled Code is Not Allowed Within a Function Body
 Do not use the preprocessor `#ifdef`/`#ifndef` constructs to support platform-, hardware-, or system-dependent code within a function body. All platform-, hardware-, and system-dependent code must be isolated into individual files that are specific to the dependencies. This means the developer, at the design stage, must identify and plan for handling these dependencies.
 
-### REQ-08: Virtual Destructors
+### REQ-09: Virtual Destructors
 If a class has at least one virtual function, you must also declare the destructor as virtual.
 ```
 class Foo
@@ -81,7 +84,7 @@ public:
   ...
 };
 ```
-### REQ-09: [Rule of Five](https://en.cppreference.com/w/cpp/language/rule_of_three)
+### REQ-10: [Rule of Five](https://en.cppreference.com/w/cpp/language/rule_of_three)
 This standard only applies to situations where a deviation from the “No Dynamic Memory Allocation” standard has been approved. It requires that classes that utilize dynamic storage implement the following five methods to ensure proper and efficient data handling when copying and moving the class’s dynamic data:  
 - Destructor
 - Copy constructor
@@ -146,7 +149,7 @@ public:
 ### RCM-03: Pass and Return Objects by Reference
 References provide stricter semantics than raw pointers. That is, a reference requires that the object it points to exists while a raw pointer does not. If the interface semantics are such that the object must always exist, use references in the interface even if the internal implementation is using pointers. By using references in interfaces whenever possible, the compiler can enforce more of the semantics of the interface.
 
-### REQ-10: Protect Header Files with the `#ifndef` Read-Once Latch 
+### REQ-11: Protect Header Files with the `#ifndef` Read-Once Latch 
 Use the following templates when implementing the read-once latch, In this example `NAMESPACE` maps to the directory path (relative to the root `src/` directory) and `CLASS_NAME` maps to the file name.
 ```
 #ifndef NAMESPACE_CLASS_NAME_H_
@@ -159,7 +162,7 @@ Use the following templates when implementing the read-once latch, In this examp
 …
 #endif
 ```
-### REQ-11: Minimize the #include Statements in Your Header Files 
+### REQ-12: Minimize the #include Statements in Your Header Files 
 Headers files should only include those (additional header) files that are required for the header file to compile. Do not include files that are only used by the associated `.cpp`|`.c` file. The `#include` statements in your header files define the dependencies of the file. And the fewer dependencies the better.
 
 ### RCM-04: Avoid the Global namespace Unless Absolutely Necessary.
@@ -167,7 +170,7 @@ It should be obvious why you want to avoid polluting the global namespace. If yo
 - Nest enumerations, constants, helper classes, etc. inside of existing classes.
 - Use the C++ namespace feature. 
 
-### REQ-12: Use Standard Integer Types 
+### REQ-13: Use Standard Integer Types 
 When using types that need to be a specific number of bits, use the language standard integer types, e.g., `int8_t`, `uint32_t`.
 
 ### RCM-05: Do Not Use Non-Portable Constructs
@@ -178,10 +181,10 @@ Avoid any of the following constructs, types, pragmas, etc., since they are not 
 - Bit fields because the ordering of the bit is not a language standard fields (e.g., MSB 0 is bit field 0 vs. MSB 7 is bit field 0 in an octet).
 - Non-standard pragmas and preprocessor symbols. For example, `#pack` and `__PRETTY_FUNCTION__` are not language standardized pragmas and preprocessor symbols. Only use C/C++ language defined pragmas and preprocessor symbols.
 
-### REQ-13: Array Indices
+### REQ-14: Array Indices
 Array indices must be guaranteed or explicitly checked to be within the array size prior to use. 
 
-### REQ-14: Pointer Check 
+### REQ-15: Pointer Check 
 All functions and methods shall validate that all pointer arguments are non-null before dereferencing the point arguments. The use of the `ASSERT()` macro or its equivalent is sufficient to meet this requirement. 
 
 # Coding Style
@@ -192,12 +195,12 @@ This guide specifies only basic requirements; the individual programmer is allow
 Style rules tagged with a REQ label should always be followed and any deviations will need to be justified during the code review process. Style rules with the RCM label are strongly recommend, but deviation is allowed (without any justification). Some required style rules explicitly call out exceptions. For these cases, no deviation document in the source is required.
 
 ## Comments
-### REQ-15: Header Files
+### REQ-16: Header Files
 Header files must be completely documented. This means every class, method, and data member must have comments. Header files describe the interfaces of the system, and as such, should contain all the information a developer needs to use and understand the interface. 
 
 Header file comments shall not be duplicated in or copied to the `.c`|`.cpp` files.
 
-### REQ-16: Use Doxygen Comments in Header Files
+### REQ-17: Use Doxygen Comments in Header Files
 Document your code so that the Doxygen tool can extract the information stored in your header file comments. Detailed information about Doxygen can be found at: [http://www.doxygen.nl](https://www.doxygen.nl/). Here are examples of a Doxygen comments.
 
 ```
@@ -216,7 +219,7 @@ The quantity and quality of the comments in a CPP file is left to the individual
 Add comments whenever you feel that the code is complex, non-standard, or clever. Remember if you want the luxury of having other people maintaining your code, they must be able to understand it.
 
 ## File Organization
-### REQ-17: Organize by namespace 
+### REQ-18: Organize by namespace 
 Organize your files by component dependencies, not by project. That is, do not create your directory structure to reflect a top-down project decomposition. Rather, organize your code by namespaces where nested namespaces are reflected as subdirectories in their parent namespace directory. By having the dependencies reflected in the directory structure, it is a quick and visual sanity check to avoid undesired and cyclical dependencies.
  
 File names (`.h`|`.c`|`.cpp` files) do not have to be globally unique. The file names only need to be unique within a given directory and namespace. Directories and namespaces are your friends when it comes to naming because they provide a simple mechanism for avoiding future naming collisions.
@@ -224,7 +227,7 @@ File names (`.h`|`.c`|`.cpp` files) do not have to be globally unique. The file 
 The C programming language standard does support namespaces. However, the concept of namespace can still be implemented with C by applying the following convention: 
 - For all functions, types, enums, variable names, preprocessor symbols, etc. that appear in header files, prefix the namespace to the symbol name. For example, for a hypothetical function `hello_world()` in the `Foo::Bar namespace`, the function name would be: `Foo_Bar_hello_world()`. The `hello_world()` function definition would be in a header file in the directory `Foo/Bar/`. The prefixing rule does not apply to symbols that are exclusive to a `.c` file (e.g., static functions and variables).
 
-### REQ-18: README.txt
+### REQ-19: README.txt
 Each namespace directory shall contain a `README.txt` file that describes the purpose or content of the namespace. The file should provide descriptions, comments, usage semantics, etc. that span multiple files and classes in the namespace.
 
 The file is required to include a Doxygen-readable comment that describes the namespace. For example, 
@@ -235,22 +238,22 @@ The System namespace contains platform independent foundation abstractions and c
 
 */ 
 ```
-### REQ-19: Non-namespace Directories 
+### REQ-20: Non-namespace Directories 
 Non-namespace directories can be created for organizational purposes. Non-namespace directories shall start with leading underscores (`_`). For example, given the directory path of `Cpl/Container/_0test`, the `_0test/` directory would be a non-namespace directory.
 
-### REQ-20: Namespace Directories
+### REQ-21: Namespace Directories
 Namespace directories names shall match—including case—the namespace they represent or contain.
 
-### REQ-21: Files
+### REQ-22: Files
 The file names for `.h` and `.cpp` files that define a C++ class, shall match the contained class (including case). If multiple classes are contained in a single file, the recommendation is to name the file after the primary class in the file.
 
 ### RCM-07: Single Module or Class in a Namespace
 Often you will have a case where the natural naming of module of class within a namespace is the same name as the namespace. For example, consider a scenario where the namespace is `Foo` and the logical class module would also be `Foo`. To avoid “stuttering” (e.g. `Foo::Foo`) in the naming, the recommendation would be that the module or class be named `api.h`|`.c` (for C) or `Api.h`|`.cpp` (for C++). In turn, the module or class name is also `api` and `Api` respectively.
 
-### REQ-22: Keep Header and Source Files Together 
+### REQ-23: Keep Header and Source Files Together 
 Place header files (`.h`) and their corresponding `.c`|`.cpp` files in the same directory. Do not create separate `source/` and `include/` directories. This rule does not apply to header files that declare an interface (e.g., a pure abstract class) where there are, or where there will be, multiple implementations of the interface.
 
-### REQ-23: Fully Qualified Header include Statements 
+### REQ-24: Fully Qualified Header include Statements 
 Reference header files with a full path relative to the root of the source tree. This means that your `#include` for header files will contain the relative directory path for each header file. Here is an example of `#includes` with full paths:
 ```
 src
@@ -289,7 +292,7 @@ This rule only applies to 1#include1 statements in header files. `#include` stat
 ## Naming
 In general C++ names use camel and pascal case, while C names use snake and namespace case. Refer to the glossary for definitions of the case terminology.
 
-### REQ-24: C++ Namespaces, Classes, Methods, and Variables 
+### REQ-25: C++ Namespaces, Classes, Methods, and Variables 
 - Namespace names are nouns, should be single words, and shall use Pascal Case.
   - Namespace names should be singular, e.g. Use `Jcl::Container` instead of `Jcl::Containers`.
 - Class names are nouns and use Pascal Case.
@@ -304,30 +307,30 @@ In general C++ names use camel and pascal case, while C names use snake and name
     - No special naming requirement for the enum elements
 - Do not abbreviate names or words; long names are preferred over cryptic abbreviations.
 
-### REQ-25: C functions, variables, typedefs, and struct
+### REQ-26: C functions, variables, typedefs, and struct
 - Snake Case or Namespace Case shall be used for all C functions, variables, typedefs and structs.
 - Function names shall contain a verb.
 
-### REQ-26: Preprocessor and Macros 
+### REQ-27: Preprocessor and Macros 
 Preprocessor symbols and macros shall be all upper case with underscores to separate words.
 
-### REQ-27: Statically scoped variables
+### REQ-28: Statically scoped variables
 Statically scoped variables in `.cpp` files use Camel Case. Statically scoped variables in `.c` files use Snake Case. In addition, all statically scoped variables shall have a trailing underscore (`_`)appended to their name to indicate that they are statically scoped (e.g., `static int foo_;`).
 
-### REQ-28: Global variables 
+### REQ-29: Global variables 
 Globally scoped C++ variables use Camel Case with a leading `g_` prefixed to the name,  e.g., `int g_fooBar;`. Globally scoped C variables use Snake Case with a leading `g_` prefixed to the name. e.g. `int g_foo_bar;`. The exception to this rule is when the variable instance is encapsulated inside a namespace (that is not the standard namespace).
 
-### REQ-29: Reserved Function and Method Names 
+### REQ-30: Reserved Function and Method Names 
 - Functions or methods that perform in-thread initialization of an object shall be named `start(...)`
 - Functions or methods that perform in-thread shutdown of an object shall be named `stop(...)`
 - Functions or methods that invoke ITC (inter-thread-communication) initialization (e.g. invoke initialization across thread boundaries) shall be named `open(...)`
 - Functions or methods that perform ITC shutdown (e.g., reclaiming resources across thread bounders) shall be named `close(...)`
 
 ## Formatting
-### REQ-30: Indenting Spacing
+### REQ-31: Indenting Spacing
 Tabs stops will be set to 4, and spaces shall be used for indenting. It is recommended that developers configure their editor and IDE to insert spaces for tabs.
 
-### REQ-31: The [Allman brace style](https://en.wikipedia.org/wiki/Indentation_style) and indenting shall be used.  
+### REQ-32: The [Allman brace style](https://en.wikipedia.org/wiki/Indentation_style) and indenting shall be used.  
 For example:
 ```
 while (x == y)
@@ -339,7 +342,7 @@ while (x == y)
 finalThing();
 ```
 
-### REQ-31: Flow Control Statements
+### REQ-33: Flow Control Statements
 The flow control primitives `if`, `else`, `while`, `for` and `do` should be followed by a block, even if it is an empty block or a single statement. For example:
 ```
 while( /* do something */ )  // NOT Allowed
@@ -358,5 +361,5 @@ if( isOpened() )       // Good
 }
 ```
 
-### REQ-32: Elimination of Dead Code
+### REQ-34: Elimination of Dead Code
 All dead code shall be eliminated from the source code. In addition, no blocks of commented out code shall be in a source file when the file is merged to a stable branch in the repository. 
