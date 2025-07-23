@@ -81,5 +81,99 @@ public:
   ...
 };
 ```
+### REQ-09: [Rule of Five](https://en.cppreference.com/w/cpp/language/rule_of_three)
+This standard only applies to situations where a deviation from the “No Dynamic Memory Allocation” standard has been approved. It requires that classes that utilize dynamic storage implement the following five methods to ensure proper and efficient data handling when copying and moving the class’s dynamic data:  
+- Destructor
+- Copy constructor
+- Copy assignment operator
+- Move constructor
+- Move assignment operator
 
+Here are examples:
+```
+class Foo
+{
+private:
+  char* m_string; 
 
+public:
+  /// Constructor
+  Foo(const char* src = "") 
+  : m_string(nullptr) { 
+    if (src) {
+      m_string = new char[strlen(src) + 1];   
+      strcpy(m_string, src ); 
+    } 
+  }
+
+  /// Destructor
+  ~Foo() {
+    delete[] m_string; 
+  }
+
+  /// Copy Constructor
+  Foo(const Foo& other) 
+  : Foo(other.m_string) {
+  }
+
+  /// Copy assignment
+  Foo& operator=(const Foo& other) {
+    if ( this != &other ) {
+      delete[] m_string;
+      m_string = new char[strlen(other.m_string) + 1];   
+      strcpy(m_string, other.m_string); 
+    }
+    return *this;
+  }
+
+  /// Move constructor
+  Foo(Foo&& other) noexcept 
+    : m_string(other.m_string) {
+    other.m_string = nullptr;
+  }
+
+  /// Move assignment
+  Foo& operator=(Foo&& other) noexcept {
+    if ( this != &other ) {
+      delete[] m_string;
+      m_string = other.m_string;
+      other.m_string = nullptr;
+    }
+    return *this;
+  }
+};
+```
+### RCM-03: Pass and Return Objects by Reference
+References provide stricter semantics than raw pointers. That is, a reference requires that the object it points to exists while a raw pointer does not. If the interface semantics are such that the object must always exist, use references in the interface even if the internal implementation is using pointers. By using references in interfaces whenever possible, the compiler can enforce more of the semantics of the interface.
+
+### REQ-10: Protect Header Files with the `#ifndef` Read-Once Latch 
+Use the following templates when implementing the read-once latch, In this example `Namespace` maps to the directory path (relative to the root `src/` directory) and `ClassName` maps to the file name.
+```
+#ifndef Namespace_ClassName_h_
+#define Namespace_ClassName_h_
+…
+#endif
+
+#ifndef Cpl_System_Win32_Thread_h_
+#define Cpl_System_Win32_Thread_h_
+…
+#endif
+```
+### REQ-11: Minimize the #include Statements in Your Header Files 
+Headers files should only include those (additional header) files that are required for the header file to compile. Do not include files that are only used by the associated `.cpp`|`.c` file. The `#include` statements in your header files define the dependencies of the file. And the fewer dependencies the better.
+
+### RCM-04: Avoid the Global namespace Unless Absolutely Necessary.
+It should be obvious why you want to avoid polluting the global namespace. If you ever “import” code from a developer, department, third party vendor, etc. there is potential for collision in the global namespace. If a collision occurs, someone’s code must change—and in most cases it will be yours. As modifying proven code is always a bad thing, the two common options to avoiding polluting the global namespace are: 
+- Nest enumerations, constants, helper classes, etc. inside of existing classes.
+- Use the C++ namespace feature. 
+
+### REQ-12: Use Standard Integer Types 
+When using types that need to be a specific number of bits, use the language standard integer types, e.g., `int8_t`, `uint32_t`.
+
+### RCM-05: Do Not Use Non-Portable Constructs
+Avoid any of the following constructs, types, pragmas, etc., since they are not guaranteed by the language standards to be portable across all standard compliant compilers:
+- Data structures, or typedefs for defining data structures, that are exchanged between processors since the use and or inclusion of packed bytes within a data structure is not guaranteed by the language standard
+- Situations where data-alignment requirements for addressing multibyte words is different between MCUs or CPUs
+- Situations that assume endian-ness of multiple byte integers when moving data across MCUs, CPUs, or Platforms
+- Bit fields because the ordering of the bit is not a language standard fields (e.g., MSB 0 is bit field 0 vs. MSB 7 is bit field 0 in an octet).
+- Non-standard pragmas and preprocessor symbols. For example, `#pack` and `__PRETTY_FUNCTION__` are not language standardized pragmas and preprocessor symbols. Only use C/C++ language defined pragmas and preprocessor symbols.
