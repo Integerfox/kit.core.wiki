@@ -252,7 +252,7 @@ Place header files (`.h`) and their corresponding `.c`|`.cpp` files in the same 
 
 ### REQ-23: Fully Qualified Header include Statements 
 Reference header files with a full path relative to the root of the source tree. This means that your `#include` for header files will contain the relative directory path for each header file. Here is an example of `#includes` with full paths:
-
+```
 src
 └───Storm
     ├───Component
@@ -269,6 +269,7 @@ src
     ├───TShell
     ├───Type
     └───Utils
+```
 
 File: Storm/Component/AirFilterMonitor.h
 ```
