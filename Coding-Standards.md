@@ -357,3 +357,6 @@ if( isOpened() )       // Good
     foobar();
 }
 ```
+
+### REQ-32: Elimination of Dead Code
+All dead code shall be eliminated from the source code. In addition, no blocks of commented out code shall be in a source file when the file is merged to a stable branch in the repository. 
