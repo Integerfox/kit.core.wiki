@@ -234,7 +234,9 @@ The file is required to include a Doxygen-readable comment that describes the na
 ```
 /** @namespace Cpl::System
 
-The System namespace contains platform independent foundation abstractions and classes related to program execution. The interfaces and abstractions are designed to support multi-threaded application. 
+The System namespace contains platform independent foundation abstractions and classes related 
+to program execution. The interfaces and abstractions are designed to support multi-threaded 
+application. 
 
 */ 
 ```
