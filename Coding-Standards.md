@@ -23,7 +23,7 @@ While deviations in style are frowned upon, they are not required to be document
 | _Camel Case_ | Camel case is used to eliminate white space in symbol names by using mixed case to separate words. The first word starts with a lower-case letter, e.g., `camelCase`.|
 | _Pascal Case_ | Pacal case is used to eliminate white space in symbol names by using mixed case to separate words. The first word starts with a upper-case letter, e.g., `PascalCase`. |
 | _Snake Case_| Snake case is used to eliminate white space in symbol names by using an underscore to separate words. Snake case is all lower case, e.g. `snake_case`.|
-| Namespace Case | Namespace case is variant of Snake Case that is used when prefixing a C symbol with its logical namespace. Namespace case uses an underscore to separate words like snake_case, but the first letter of each namespace is upper case, e.g. `Foo_Bar_hello_world`, where `Foo::Bar` is the logical namespace. |
+| _Namespace Case_ | Namespace case is variant of Snake Case that is used when prefixing a C symbol with its logical namespace. Namespace case uses an underscore to separate words like snake_case, but the first letter of each namespace is upper case, e.g. `Foo_Bar_hello_world`, where `Foo::Bar` is the logical namespace. |
 
 # Coding Standards
 Standards tagged with a REQ label must always be followed, and any deviations must be documented in the source code. Standards with a RCM label are strongly recommended, but deviation is allowed (without documenting the deviation). Some required standards explicitly call out exceptions. For these cases, no deviation documentation is required.
@@ -177,3 +177,40 @@ Avoid any of the following constructs, types, pragmas, etc., since they are not 
 - Situations that assume endian-ness of multiple byte integers when moving data across MCUs, CPUs, or Platforms
 - Bit fields because the ordering of the bit is not a language standard fields (e.g., MSB 0 is bit field 0 vs. MSB 7 is bit field 0 in an octet).
 - Non-standard pragmas and preprocessor symbols. For example, `#pack` and `__PRETTY_FUNCTION__` are not language standardized pragmas and preprocessor symbols. Only use C/C++ language defined pragmas and preprocessor symbols.
+
+### REQ-13: Array Indices
+Array indices must be guaranteed or explicitly checked to be within the array size prior to use. 
+
+### REQ-14: Pointer Check 
+All functions and methods shall validate that all pointer arguments are non-null before dereferencing the point arguments. The use of the `ASSERT()` macro or its equivalent is sufficient to meet this requirement. 
+
+# Coding Style
+The intent of the style guide is to establish a style baseline that all developers are required to follow. This baseline provides consistency across source code files and aids in reading and maintaining the code. In addition, following a common programming style will enable the construction of tools that leverage a knowledge of these standards to assist in the development and maintenance of the code.
+
+This guide specifies only basic requirements; the individual programmer is allowed to impose their own style preferences on top of these requirements. There are only two absolute rules to observe when it comes to creating your own coding style. The first rule is consistency. Establish a style and stick to it. The second is tolerance. When you must modify code written by others that has a different style, adopt their style, do not convert the code to your style.
+
+Style rules tagged with a REQ label should always be followed and any deviations will need to be justified during the code review process. Style rules with the RCM label are strongly recommend, but deviation is allowed (without any justification). Some required style rules explicitly call out exceptions. For these cases, no deviation document in the source is required.
+
+## Comments
+### REQ-15: Header Files
+Header files must be completely documented. This means every class, method, and data member must have comments. Header files describe the interfaces of the system, and as such, should contain all the information a developer needs to use and understand the interface. 
+
+Header file comments shall not be duplicated in or copied to the `.c`|`.cpp` files.
+
+### REQ-16: Use Doxygen Comments in Header Files
+Document your code so that the Doxygen tool can extract the information stored in your header file comments. Detailed information about Doxygen can be found at: [http://www.doxygen.nl](https://www.doxygen.nl/). Here are examples of a Doxygen comments.
+
+```
+/** This abstract class …
+ */
+class FooBar {
+public:
+   /// Enables the Widget to begin sending data
+   virtual void enableWidget() =0;
+};
+```
+
+### RCM-06: C|CPP Files
+The quantity and quality of the comments in a CPP file is left to the individual developers to decide. Comments in the `.c`|`.cpp` files should be limited to implementation detail, not the semantics and usage of the functions, methods, classes, etc. (as these are commented in header files).
+
+Add comments whenever you feel that the code is complex, non-standard, or clever. Remember if you want the luxury of having other people maintaining your code, they must be able to understand it.
