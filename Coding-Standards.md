@@ -147,15 +147,15 @@ public:
 References provide stricter semantics than raw pointers. That is, a reference requires that the object it points to exists while a raw pointer does not. If the interface semantics are such that the object must always exist, use references in the interface even if the internal implementation is using pointers. By using references in interfaces whenever possible, the compiler can enforce more of the semantics of the interface.
 
 ### REQ-10: Protect Header Files with the `#ifndef` Read-Once Latch 
-Use the following templates when implementing the read-once latch, In this example `Namespace` maps to the directory path (relative to the root `src/` directory) and `ClassName` maps to the file name.
+Use the following templates when implementing the read-once latch, In this example `NAMESPACE` maps to the directory path (relative to the root `src/` directory) and `CLASS_NAME` maps to the file name.
 ```
-#ifndef Namespace_ClassName_h_
-#define Namespace_ClassName_h_
+#ifndef NAMESPACE_CLASS_NAME_H_
+#define NAMESPACE_CLASS_NAME_H_
 …
 #endif
 
-#ifndef Cpl_System_Win32_Thread_h_
-#define Cpl_System_Win32_Thread_h_
+#ifndef CPL_SYSTEM_WIN32_THREAD_H_
+#define CPL_SYSTEM_WIN32_THREAD_H_
 …
 #endif
 ```
@@ -293,11 +293,67 @@ In general C++ names use camel and pascal case, while C names use snake and name
 - Namespace names are nouns, should be single words, and shall use Pascal Case.
   - Namespace names should be singular, e.g. Use `Jcl::Container` instead of `Jcl::Containers`.
 - Class names are nouns and use Pascal Case.
+  - Classes that are abstract interfaces shall start with a leading 'I', e.g. `class IMyAbstractClass`
+    - Only applies to classes that are **pure** virtual classes
 - Class methods shall contain a verb and use Camel Case.
 - Class data member names start with a leading `m_` followed by a Camel Case, e.g., `int m_myCount`;
 - Static class data member names start with a leading `g_` followed by Camel Case, e.g. `static int g_instanceCounts`;
 - Typedefs, enums, and structs use Pascal Case.
-  - structs shall have a trailing `_T' to differentiate them classes, e.g. `struct MyStruct_T {...};`
+  - structs shall have a trailing `_T` to differentiate them classes, e.g. `struct MyStruct_T {...};`
   - enum shall be prefixed with a leading `e`, e.g. `enum eMyColors {...}`
     - No special naming requirement for the enum elements
 - Do not abbreviate names or words; long names are preferred over cryptic abbreviations.
+
+### REQ-25: C functions, variables, typedefs, and struct
+- Snake Case or Namespace Case shall be used for all C functions, variables, typedefs and structs.
+- Function names shall contain a verb.
+
+### REQ-26: Preprocessor and Macros 
+Preprocessor symbols and macros shall be all upper case with underscores to separate words.
+
+### REQ-27: Statically scoped variables
+Statically scoped variables in `.cpp` files use Camel Case. Statically scoped variables in `.c` files use Snake Case. In addition, all statically scoped variables shall have a trailing underscore (`_`)appended to their name to indicate that they are statically scoped (e.g., `static int foo_;`).
+
+### REQ-28: Global variables 
+Globally scoped C++ variables use Camel Case with a leading `g_` prefixed to the name,  e.g., `int g_fooBar;`. Globally scoped C variables use Snake Case with a leading `g_` prefixed to the name. e.g. `int g_foo_bar;`. The exception to this rule is when the variable instance is encapsulated inside a namespace (that is not the standard namespace).
+
+### REQ-29: Reserved Function and Method Names 
+- Functions or methods that perform in-thread initialization of an object shall be named `start(...)`
+- Functions or methods that perform in-thread shutdown of an object shall be named `stop(...)`
+- Functions or methods that invoke ITC (inter-thread-communication) initialization (e.g. invoke initialization across thread boundaries) shall be named `open(...)`
+- Functions or methods that perform ITC shutdown (e.g., reclaiming resources across thread bounders) shall be named `close(...)`
+
+## Formatting
+### REQ-30: Indenting Spacing
+Tabs stops will be set to 4, and spaces shall be used for indenting. It is recommended that developers configure their editor and IDE to insert spaces for tabs.
+
+### REQ-31: The [Allman brace style](https://en.wikipedia.org/wiki/Indentation_style) and indenting shall be used.  
+For example:
+```
+while (x == y)
+{
+    something();
+    somethingElse();
+}
+
+finalThing();
+```
+
+### REQ-31: Flow Control Statements
+The flow control primitives `if`, `else`, `while`, `for` and `do` should be followed by a block, even if it is an empty block or a single statement. For example:
+```
+while( /* do something */ )  // NOT Allowed
+  ; 
+
+while( /* do something */ )  // Good
+{
+}
+
+if( isOpened() )       // NOT Allowed
+    foobar();
+ 
+if( isOpened() )       // Good
+{
+    foobar();
+}
+```
