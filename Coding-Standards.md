@@ -305,7 +305,7 @@ In general C++ names use camel and pascal case, while C names use snake and name
 - Static class data member names start with a leading `g_` followed by Camel Case, e.g. `static int g_instanceCounts`;
 - Typedefs, enums, and structs use Pascal Case.
   - structs shall have a trailing `_T` to differentiate them classes, e.g. `struct MyStruct_T {...};`
-  - enum shall be prefixed with a leading `e`, e.g. `enum eMyColors {...}`
+  - enum shall have trailing `_e` e.g. `enum MyColors_e {...}`
     - No special naming requirement for the enum elements
 - Do not abbreviate names or words; long names are preferred over cryptic abbreviations.
 
