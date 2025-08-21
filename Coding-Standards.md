@@ -289,7 +289,7 @@ File: Storm/Component/Equipment/Cooling.h
 #include "Storm/Component/Equipment/StageApi.h"
 ```
 
-This rule only applies to 1#include1 statements in header files. `#include` statements in `.c`|`.cpp` files are not required to use directory paths for files in the same directory.
+This rule only applies to `#include` statements in header files. `#include` statements in `.c`|`.cpp` files are not required to use directory paths for files in the same directory.
 
 ## Naming
 In general C++ names use camel and pascal case, while C names use snake and namespace case. Refer to the glossary for definitions of the case terminology.
