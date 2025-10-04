@@ -187,6 +187,9 @@ Array indices must be guaranteed or explicitly checked to be within the array si
 ### REQ-15: Pointer Check 
 All functions and methods shall validate that all pointer arguments are non-null before dereferencing the point arguments. The use of the `ASSERT()` macro or its equivalent is sufficient to meet this requirement. 
 
+### REQ-35: Protected Scope
+For C++ classes, use `protected` scope for all non-public methods and variables, do not use `private` scope.  Yes there are lots of arguments for why `private` should be use.  That said `protected` scope is more efficient, e.g. not 'double' allocating variables (memory footprint is a **big** deal for an embedded application), parent classes providing common 'helper methods' across child classes, etc.). And since the overall design paradigm for the KIT library is to create new code - not edit existing code, that dangers of child class relying on internal workings of a parent class are reduced.
+
 # Coding Style
 The intent of the style guide is to establish a style baseline that all developers are required to follow. This baseline provides consistency across source code files and aids in reading and maintaining the code. In addition, following a common programming style will enable the construction of tools that leverage a knowledge of these standards to assist in the development and maintenance of the code.
 
