@@ -188,7 +188,20 @@ Array indices must be guaranteed or explicitly checked to be within the array si
 All functions and methods shall validate that all pointer arguments are non-null before dereferencing the point arguments. The use of the `ASSERT()` macro or its equivalent is sufficient to meet this requirement. 
 
 ### REQ-35: Protected Scope
-For C++ classes, use `protected` scope for all non-public methods and variables, do not use `private` scope.  Yes there are lots of arguments for why `private` should be use.  That said `protected` scope is more efficient, e.g. not 'double' allocating variables (memory footprint is a **big** deal for an embedded application), parent classes providing common 'helper methods' across child classes, etc.). And since the overall design paradigm for the KIT library is to create new code - not edit existing code, that dangers of child class relying on internal workings of a parent class are reduced.
+For C++ classes, use `protected` scope for all non-public methods and variables, do not use `private` scope.  Yes there are lots of arguments for why `private` should be use.  That said `protected` scope is more efficient, e.g. not 'double' allocating variables (memory footprint is a **big** deal for an embedded application), parent classes providing common 'helper methods' across child classes, etc.). And since the overall design paradigm for the KIT library is to create new code - not edit existing code, that the dangers of child class relying on internal workings of a parent class are reduced.
+
+### REQ-36: No method implementation in header files
+Putting function/method implementation (aka 'definition') in header files prevents the separation of the declaration from definition, i.e. burdens the consumers of the header files with unnecessary dependencies that are only needed for the definition implementation.  In addition, having the implementation in header file also increases compile and link time (which matters when it comes to CI build times).
+
+There are exceptions:
+1. When the method implementation is one or two line, e.g. getters and setters.  The exception is allowed on the premise that these 'trivial' methods are always more efficient at run-time to be be inline.
+   - In addition the exception is only allowed when the method implementation does **not** introduce and additional `#include` statements that would not have been needed if the method implementation was in separate `.cpp` file.
+2. Template classes. Due to their nature templates class/methods are almost always are declared and defined in header files.  
+
+### RCM-08: Template classes should be restricted to provide type-safe, not business logic
+When templates are instantiated, there are unique implementations based on the type arguments.  For example: Given a template class for a Ring Buffer.  If an application creates and uses a Ring Buffer for a `uint8_t` and for a `uint32_t` - the application binary will contain to two different implementation of the Ring Buffer template class.  Templates can and will cause code bloat.  In this context - it is strongly recommend to only use template classes to provide type safety, not 'logic'.
+
+Template classes should be designed in such a way as their method implementations are one to two lines. For example: Instead of having a single template class that implements a Single Linked List.  Create two classes.  A protected parent class that implements a non-type safe Single linked list using void pointers.  Then create a child class that provides a public type safe 'wrapper' to the parent class.
 
 # Coding Style
 The intent of the style guide is to establish a style baseline that all developers are required to follow. This baseline provides consistency across source code files and aids in reading and maintaining the code. In addition, following a common programming style will enable the construction of tools that leverage a knowledge of these standards to assist in the development and maintenance of the code.
