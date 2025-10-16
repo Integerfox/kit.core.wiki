@@ -343,6 +343,54 @@ Globally scoped C++ variables use Camel Case with a leading `g_` prefixed to the
 - Functions or methods that perform ITC shutdown (e.g., reclaiming resources across thread bounders) shall be named `close(...)`
 
 ## Formatting
+### REQ-37 Use the repo's clang format file for formatting.
+The formatting (whitespace, spacing, alignment of assignment operators, etc.) shall confirm to the clang formatting rules define the repo's `.clang-format` file. **NOTE** you are not required to use VSCode as long you comply with the defined clang formatting.
+
+### REQ-38 Use newline to separate code blocks
+Whitespace (especially newline) is your friend.  Visually 'pretty' source code is easier read.  Easy to read code is easier to maintain.  This means newlines are require to separate comment and code blocks
+
+  **Not allowed
+  ```
+    /// Current tick count for the divider
+    static uint32_t m_currentTick;
+    /// Flag indicating if watchdog system is enabled    -->Not allowed (missing newline)
+    static bool m_isEnabled;
+    ...
+    {
+        if ( !m_isActive )
+        {
+            return;  // Not started
+        }
+        // Stop the health check timer    -->Not allowed (missing newline)
+        m_timer.stop();
+        // Unregister from the supervisor  -->Not allowed (missing newline)
+        Supervisor::endWatching( *this );
+        m_isActive = false;
+    }
+  ```
+  **Allowed**
+  ```
+    /// Current tick count for the divider
+    static uint32_t m_currentTick;
+
+    /// Flag indicating if watchdog system is enabled    
+    static bool m_isEnabled;
+    ...
+    {
+        if ( !m_isActive )
+        {
+            return;  // Not started
+        }
+
+        // Stop the health check timer
+        m_timer.stop();
+
+        // Unregister from the supervisor
+        Supervisor::endWatching( *this );
+        m_isActive = false;
+    }
+   ```
+  
 ### REQ-31: Indenting Spacing
 Tabs stops will be set to 4, and spaces shall be used for indenting. It is recommended that developers configure their editor and IDE to insert spaces for tabs.
 
