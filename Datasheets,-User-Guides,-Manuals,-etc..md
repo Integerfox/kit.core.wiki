@@ -1,8 +1,7 @@
-# Datasheets, User Guides, Manuals, etc.
-## ARM
+# ARM
 - [ARM Instruction Set](datasheets/arm/arm-instructionset.pdf)
 
-## Raspberry PI
+# Raspberry PI
 - Manuals
   - [Getting Started with Pico](datasheets/rpi/RP-008276-DS-1-getting-started-with-pico.pdf)
   - [PICO C/C++ SDK](datasheets/rpi/RP-009085-KB-1-raspberry-pi-pico-c-sdk.pdf)
@@ -15,7 +14,7 @@
   - [PICO2-W Datasheet](datasheets/rpi/RP-008304-DS-1-pico-2-w-datasheet.pdf)
   - [RP2350 Datasheet](datasheets/rpi/RP-008373-DS-2-rp2350-datasheet.pdf)
 
-## Segger
+# Segger
 - [JLink User Guide](datasheets/segger/um08003-jflash-user-guide.pdf)
 - [JLink Manual](datasheets/segger/UM08001_JLink-manual.pdf)
 - [JLink GDB Server](datasheets/segger/UM08036_GDBExt.pdf)
@@ -23,7 +22,7 @@
 - [System View User Guide](datasheets/segger/UM08027_SystemView.pdf)
 - [Download tool and instructions](https://www.segger.com/products/debug-probes/j-link/models/other-j-links/st-link-on-board/) for converting a eval board's onboard ST-LINK firmware to JLink firmware
 
-## STMicroelectronics
+# STMicroelectronics
 - STMF32F4
   - [F413ZH Data sheet](datasheets/st/stm32f413zh.pdf)
   - [F413 Reference Manual](datasheets/st/rm0430-stm32f413423-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
