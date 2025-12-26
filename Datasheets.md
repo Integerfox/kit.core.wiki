@@ -7,7 +7,7 @@
   - [Getting Started with Pico](datasheets/rpi/RP-008276-DS-1-getting-started-with-pico.pdf)
   - [PICO C/C++ SDK](datasheets/rpi/RP-009085-KB-1-raspberry-pi-pico-c-sdk.pdf)
 - PICO
-  - [PICO Datasheet](datasheets/rpi/pico-datahsheet.pdf)
+  - [PICO Datasheet](datasheets/rpi/pico-datasheet.pdf)
   - [PICO-W Datasheet](datasheets/rpi/pico-2-datasheet.pdf)
   - [RP2040 Datasheet](datasheets/rpi/rp2040-datasheet.pdf)
 - PICO2
