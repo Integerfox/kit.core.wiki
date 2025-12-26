@@ -14,7 +14,14 @@
   - [PICO2 Datasheet](datasheets/rpi/pico-2-datasheet.pdf)
   - [PICO2-W Datasheet](datasheets/rpi/RP-008304-DS-1-pico-2-w-datasheet.pdf)
   - [RP2350 Datasheet](datasheets/rpi/RP-008373-DS-2-rp2350-datasheet.pdf)
+
 ## Segger
+- [JLink User Guide](datasheets/segger/um08003-jflash-user-guide.pdf)
+- [JLink Manual](datasheets/segger/UM08001_JLink-manual.pdf)
+- [JLink GDB Server](datasheets/segger/UM08036_GDBExt.pdf)
+- [Ozone User Guide](datasheets/segger/UM08025_Ozone.pdf)
+- [System View User Guide](datasheets/segger/UM08027_SystemView.pdf)
+- [Download tool and instructions](https://www.segger.com/products/debug-probes/j-link/models/other-j-links/st-link-on-board/) for converting a eval board's onboard ST-LINK firmware to JLink firmware
 
 ## STMicroelectronics
 - STMF32F4
