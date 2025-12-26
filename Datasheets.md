@@ -8,7 +8,7 @@
   - [PICO C/C++ SDK](datasheets/rpi/RP-009085-KB-1-raspberry-pi-pico-c-sdk.pdf)
 - PICO
   - [PICO Datasheet](datasheets/rpi/pico-datasheet.pdf)
-  - [PICO-W Datasheet](datasheets/rpi/pico-2-datasheet.pdf)
+  - [PICO-W Datasheet](datasheets/rpi/pico-w-datasheet.pdf)
   - [RP2040 Datasheet](datasheets/rpi/rp2040-datasheet.pdf)
 - PICO2
   - [PICO2 Datasheet](datasheets/rpi/pico-2-datahsheet.pdf)
