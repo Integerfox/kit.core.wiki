@@ -1,6 +1,7 @@
 [Home](https://github.com/integerfox/kit.core/wiki/Home)
   * [Code Coverage](https://integerfox.github.io/kit.core/code-coverage/index.html)
   * [Coding Standards](https://github.com/integerfox/kit.core/wiki/Coding-Standards)
+  * [Datasheets](https://github.com/integerfox/kit.core/wiki/Datasheets)
   * [Doxygen](https://integerfox.github.io/kit.core/doxygen/index.html)
   * [Software Development Plan (SDP)](https://github.com/integerfox/kit.core/wiki/Softare-Development-Plan)
   * [Supported Compilers](https://github.com/Integerfox/kit.core/wiki/Supported-Compilers-Toolchains)
