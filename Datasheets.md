@@ -5,7 +5,7 @@
 ## Raspberry PI
 - Manuals
   - [Getting Started with Pico](datasheets/rpi/RP-008276-DS-1-getting-started-with-pico.pdf)
-  - [PICO C/C++ SDK](datasheets/rpi/RP-008276-DS-1-getting-started-with-pico.pdf)
+  - [PICO C/C++ SDK](datasheets/rpi/RP-009085-KB-1-raspberry-pi-pico-c-sdk.pdf)
 - PICO
   - [PICO Datasheet](datasheets/rpi/pico-datahsheet.pdf)
   - [PICO-W Datasheet](datasheets/rpi/pico-2-datasheet.pdf)
